@@ -59,7 +59,7 @@ export const ROLES = [
     lead: "Backend, frontend and the server they run on.",
     body: "FastAPI and Flask backends with PostgreSQL, React front ends, and deployment on GCP or AWS EC2 behind Nginx on Linux. I have shipped a booking marketplace API, a Manifest V3 browser extension that classifies and routes email with prompt rules, and websites that work on a phone first. This site is React 19, TypeScript, Tailwind CSS and three.js.",
     chips: ["React", "TypeScript", "FastAPI", "Flask", "Node.js", "PostgreSQL", "Nginx", "GCP", "AWS EC2"],
-    proof: "React 19 and FastAPI in production at work today.",
+    proof: "Shipped React 19 and FastAPI to production at Quiddity.",
   },
   {
     id: "fl",
@@ -212,8 +212,8 @@ export const STEPS = [
 ];
 
 export const EXPERIENCE = [
-  { date: "2026 to now", role: "Data Engineer (contract)", org: "Carelon Global IT Solutions", body: "Airflow and Snowflake pipelines, PySpark on Kubernetes, ML training and batch scoring, data migrations.", current: true },
-  { date: "Nov 2025 to now", role: "AI Developer", org: "Quiddity Software Solutions", body: "Built Quid-Hire, an AI-run proctored interview platform; Gemini agents, computer vision, React, FastAPI, GCP.", current: true },
+  { date: "Jun 2026 to now", role: "Data Engineer (contract)", org: "Carelon Global IT Solutions", body: "Airflow and Snowflake pipelines, PySpark on Kubernetes, ML training and batch scoring, data migrations.", current: true },
+  { date: "Nov 2025 to Jun 2026", role: "AI Developer", org: "Quiddity Software Solutions", body: "Built Quid-Hire, an AI-run proctored interview platform; Gemini agents, computer vision, React, FastAPI, GCP." },
   { date: "Feb 2024 to Nov 2025", role: "Python / AI Developer", org: "Spiderweb Technologies", body: "Agentic AI on a custom OpenAI architecture, scraping pipelines into Snowflake, FastAPI with Milvus, AWS." },
   { date: "Jun 2023 to Sep 2023", role: "Full-stack Intern", org: "Inflexial Software Solutions", body: "Hostel booking marketplace with a FastAPI REST backend." },
   { date: "Aug 2022 to Nov 2022", role: "Data Science Intern", org: "Codegnan IT Solutions", body: "Time-series model forecasting petrol prices." },
