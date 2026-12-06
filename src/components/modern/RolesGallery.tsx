@@ -1,85 +1,103 @@
-import { useLayoutEffect, useRef, useState } from "react";
-import { motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
+import { useRef } from "react";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  type MotionValue,
+} from "motion/react";
 import { ROLES } from "../../content";
 import { useMedia } from "../../hooks";
 import { Roles } from "../Roles";
 
-const SPAN: [number, number] = [0.06, 0.94];
-
-/** The four roles as a pinned, sideways gallery driven by vertical scroll. Phones get the tabbed version. */
+/** The four roles as cards that stack as you scroll. Phones get the tabbed version. */
 export function RolesGallery() {
   const wide = useMedia("(min-width: 760px)");
-  return wide ? <Gallery /> : <Roles />;
+  return wide ? <Stack /> : <Roles />;
 }
 
-function Gallery() {
-  const track = useRef<HTMLDivElement>(null);
-  const row = useRef<HTMLDivElement>(null);
-  const dist = useRef(0);
-  const [active, setActive] = useState(0);
-
-  useLayoutEffect(() => {
-    const el = row.current;
-    if (!el) return;
-    const measure = () => {
-      dist.current = Math.max(0, el.scrollWidth - document.documentElement.clientWidth);
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    window.addEventListener("resize", measure);
-    return () => {
-      ro.disconnect();
-      window.removeEventListener("resize", measure);
-    };
-  }, []);
-
-  const { scrollYProgress: p } = useScroll({ target: track, offset: ["start start", "end end"] });
-  const t = useTransform(p, SPAN, [0, 1]);
-  const x = useTransform(t, (v) => -v * dist.current);
-  useMotionValueEvent(t, "change", (v) => setActive(Math.round(v * (ROLES.length - 1))));
+function Stack() {
+  const stack = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: stack,
+    offset: ["start start", "end end"],
+  });
+  const n = ROLES.length;
 
   return (
-    <section className="mh-roles" id="about" aria-labelledby="roles-title">
-      <div ref={track} className="mh-roles-track">
-        <div className="mh-roles-stage">
-          <div className="container mh-roles-head">
-            <div>
-              <h2 id="roles-title">One developer, four ways to hire him</h2>
-              <p>Keep scrolling to move through the roles. The person stays the same.</p>
-            </div>
-            <ol className="mh-roles-progress" aria-label="Roles">
-              {ROLES.map((r, i) => (
-                <li key={r.id} className={i === active ? "is-active" : i < active ? "is-done" : ""} aria-current={i === active ? "step" : undefined}>
-                  <span className="mh-roles-bar" />
-                  {r.tab}
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          <motion.div ref={row} className="mh-roles-row" style={{ x }}>
-            {ROLES.map((r, i) => (
-              <article key={r.id} className={`mh-role${i === active ? " is-active" : ""}`} aria-labelledby={`mh-role-${r.id}`}>
-                <div className="mh-role-intro">
-                  <p className="mh-role-index">{String(i + 1).padStart(2, "0")}</p>
-                  <h3 id={`mh-role-${r.id}`}>{r.tab}</h3>
-                  <p className="role-lead">{r.lead}</p>
-                </div>
-                <div className="mh-role-detail">
-                  <p className="role-body">{r.body}</p>
-                  <ul className="chips" aria-label={`${r.tab} tools and habits`}>
-                    {r.chips.map((c) => (
-                      <li key={c}>{c}</li>
-                    ))}
-                  </ul>
-                  <p className="role-proof">{r.proof}</p>
-                </div>
-              </article>
-            ))}
-          </motion.div>
+    <section className="mr" id="about" aria-labelledby="roles-title">
+      <div className="container">
+        <div className="mr-head">
+          <h2 id="roles-title">One developer, four ways to hire him</h2>
+          <p>
+            Pick the role you need. The person, and the care, stay the same.
+          </p>
+        </div>
+        <div ref={stack} className="mr-stack">
+          {ROLES.map((r, i) => (
+            <Card
+              key={r.id}
+              index={i}
+              total={n}
+              progress={scrollYProgress}
+              role={r}
+            />
+          ))}
         </div>
       </div>
     </section>
+  );
+}
+
+function Card({
+  index,
+  total,
+  progress,
+  role: r,
+}: {
+  index: number;
+  total: number;
+  progress: MotionValue<number>;
+  role: (typeof ROLES)[number];
+}) {
+  // Once the next card starts covering this one, it settles back a little.
+  const start = Math.min(index / (total - 1), 0.999);
+  const last = index === total - 1;
+  const scale = useTransform(
+    progress,
+    [start, 1],
+    [1, last ? 1 : 1 - (total - 1 - index) * 0.035],
+  );
+  const shade = useTransform(progress, [start, 1], [0, last ? 0 : 0.22]);
+  return (
+    <div
+      className="mr-item"
+      style={{ top: `calc(var(--header-h) + 28px + ${index * 18}px)` }}
+    >
+      <motion.article
+        className="mh-role"
+        style={{ scale }}
+        aria-labelledby={`mh-role-${r.id}`}
+      >
+        <div className="mh-role-intro">
+          <p className="mh-role-index">{String(index + 1).padStart(2, "0")}</p>
+          <h3 id={`mh-role-${r.id}`}>{r.tab}</h3>
+          <p className="role-lead">{r.lead}</p>
+        </div>
+        <div className="mh-role-detail">
+          <p className="role-body">{r.body}</p>
+          <ul className="chips" aria-label={`${r.tab} tools and habits`}>
+            {r.chips.map((c) => (
+              <li key={c}>{c}</li>
+            ))}
+          </ul>
+          <p className="role-proof">{r.proof}</p>
+        </div>
+        <motion.span
+          className="mr-shade"
+          style={{ opacity: shade }}
+          aria-hidden="true"
+        />
+      </motion.article>
+    </div>
   );
 }

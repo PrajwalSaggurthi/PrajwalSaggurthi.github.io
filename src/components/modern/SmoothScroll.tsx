@@ -11,7 +11,7 @@ export function SmoothScroll() {
 
   useEffect(() => {
     if (theme !== "modern" || reduce) return;
-    const lenis = new Lenis({ autoRaf: true, lerp: 0.09, anchors: true });
+    const lenis = new Lenis({ autoRaf: true, lerp: 0.14, anchors: true });
     return () => lenis.destroy();
   }, [theme, reduce]);
 

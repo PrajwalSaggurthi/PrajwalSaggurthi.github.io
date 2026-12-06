@@ -58,13 +58,13 @@ export function Rotator() {
   );
 }
 
-export function Pipeline() {
+export function Pipeline({ captionId = "pipeline-caption" }: { captionId?: string }) {
   return (
     <div className="pipeline">
-      <p className="pipeline-caption" id="pipeline-caption">
+      <p className="pipeline-caption" id={captionId}>
         Every project, end to end
       </p>
-      <ol className="pipeline-stages" aria-labelledby="pipeline-caption">
+      <ol className="pipeline-stages" aria-labelledby={captionId}>
         <span className="pipeline-rail" aria-hidden="true">
           <span className="pipeline-pulse" />
         </span>
