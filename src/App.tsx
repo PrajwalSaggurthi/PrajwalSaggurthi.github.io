@@ -3,7 +3,7 @@ import { MotionConfig } from "motion/react";
 import { ThemeProvider, useTheme } from "./theme";
 import { useReducedMotion } from "./hooks";
 import { BIO } from "./content";
-import { ModernHero, PipelineStory } from "./components/modern/ModernHero";
+import { ModernHero } from "./components/modern/ModernHero";
 import { Statement } from "./components/modern/Statement";
 import { RolesGallery } from "./components/modern/RolesGallery";
 import { SmoothScroll } from "./components/modern/SmoothScroll";
@@ -70,7 +70,6 @@ function Story() {
     return (
       <>
         <ModernHero />
-        <PipelineStory />
         <Statement text={BIO} />
         <RolesGallery />
       </>

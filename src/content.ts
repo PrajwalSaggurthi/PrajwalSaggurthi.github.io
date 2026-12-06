@@ -256,7 +256,7 @@ export const EXPERIENCE = [
   { date: "Feb 2024 to Nov 2025", role: "Python / AI Developer", org: "Spiderweb Technologies", body: "Agentic AI on a custom OpenAI architecture, scraping pipelines into Snowflake, FastAPI with Milvus, AWS." },
   { date: "Jun 2023 to Sep 2023", role: "Full-stack Intern", org: "Inflexial Software Solutions", body: "Hostel booking marketplace with a FastAPI REST backend." },
   { date: "Aug 2022 to Nov 2022", role: "Data Science Intern", org: "Codegnan IT Solutions", body: "Time-series model forecasting petrol prices." },
-  { date: "2020 to 2024", role: "B.Tech, Information Technology", org: "Chaitanya Bharathi Institute of Technology, Hyderabad", body: "Electives in AI/ML, full-stack development and data science." },
+  { date: "2020 to 2024", role: "B.Tech, Information Technology", org: "Chaitanya Bharathi Institute of Technology", body: "Electives in AI/ML, full-stack development and data science." },
 ];
 
 export const STACK: { group: string; items: string[] }[] = [
@@ -273,7 +273,7 @@ export const STACK: { group: string; items: string[] }[] = [
 export const MARQUEE = ["Python", "Apache Airflow", "Snowflake", "PySpark", "Kubernetes", "Gemini", "OpenAI", "LangChain", "FastAPI", "React", "PostgreSQL", "Milvus", "PyTorch", "OpenCV", "GCP", "AWS"];
 
 export const FAQ = [
-  { q: "Do you work with clients outside India?", a: "Yes. Most of my freelance work is remote. I'm on IST and keep a few overlap hours for calls in Europe and US mornings." },
+  { q: "Do you work with remote clients?", a: "Yes. All of my freelance work is remote, and I keep a few overlap hours for calls with clients in Europe and the US." },
   { q: "How do you use AI tools?", a: "They help me write code faster. I read, run and test everything before it reaches you, and I can explain every line." },
   { q: "Who owns the code?", a: "You do, once the project is paid. You get the full source and the instructions to run it." },
   { q: "Can you sign an NDA?", a: "Yes." },

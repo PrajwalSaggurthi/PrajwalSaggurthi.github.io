@@ -99,7 +99,7 @@ export function Hero() {
       <div className="container hero-grid">
         <div className="hero-copy">
           <motion.p className="hero-kicker" custom={0} {...anim}>
-            Hyderabad, India. Open to remote work.
+            Open to remote projects.
           </motion.p>
           <motion.h1 id="hero-title" className="hero-title" custom={1} {...anim}>
             I build the whole pipeline, from raw data to the screen people use.
