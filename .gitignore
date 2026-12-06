@@ -1,0 +1,6 @@
+node_modules
+dist
+_old
+_brief
+.ui-check
+*.tsbuildinfo
