@@ -43,7 +43,7 @@ export const ROLES = [
     lead: "Pipelines that run at 3 a.m. without anyone watching.",
     body: "I build and maintain end-to-end data pipelines on Apache Airflow: Snowflake processing, task dependencies, SLA alerts and automated backfills. I move legacy ETL into PySpark jobs on Kubernetes, tune slow Snowflake queries, and add the data-quality checks that catch bad rows before a dashboard does. I also train and batch-score models (AutoML, XGBoost, LightGBM, rule-based) with champion and challenger evaluation.",
     chips: ["Apache Airflow", "Snowflake", "PySpark", "Kubernetes", "SQL", "MySQL", "PostgreSQL", "XGBoost", "LightGBM"],
-    proof: "Data engineer (contract) on large-scale production workloads today.",
+    proof: "Data engineer on large-scale production workloads today.",
   },
   {
     id: "ai",
@@ -212,7 +212,7 @@ export const STEPS = [
 ];
 
 export const EXPERIENCE = [
-  { date: "Jun 2026 to now", role: "Data Engineer (contract)", org: "Carelon Global IT Solutions", body: "Airflow and Snowflake pipelines, PySpark on Kubernetes, ML training and batch scoring, data migrations.", current: true },
+  { date: "Jun 2026 to now", role: "Data Engineer", org: "Infinite Computer Solutions", body: "Airflow and Snowflake pipelines, PySpark on Kubernetes, ML training and batch scoring, data migrations.", current: true },
   { date: "Nov 2025 to Jun 2026", role: "AI Developer", org: "Quiddity Software Solutions", body: "Built Quid-Hire, an AI-run proctored interview platform; Gemini agents, computer vision, React, FastAPI, GCP." },
   { date: "Feb 2024 to Nov 2025", role: "Python / AI Developer", org: "Spiderweb Technologies", body: "Agentic AI on a custom OpenAI architecture, scraping pipelines into Snowflake, FastAPI with Milvus, AWS." },
   { date: "Jun 2023 to Sep 2023", role: "Full-stack Intern", org: "Inflexial Software Solutions", body: "Hostel booking marketplace with a FastAPI REST backend." },
