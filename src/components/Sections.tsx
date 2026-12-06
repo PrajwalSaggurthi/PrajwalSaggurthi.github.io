@@ -1,4 +1,6 @@
 import { useRef } from "react";
+import { motion, useScroll } from "motion/react";
+import { useTheme } from "../theme";
 import { EMAIL, EXPERIENCE, FAQ, GITHUB, LINKEDIN, MARQUEE, SERVICES, STACK, STEPS } from "../content";
 import { useSeenOnce } from "../hooks";
 import { Magnetic, useSurfacePointer, useToast } from "./Effects";
@@ -55,12 +57,17 @@ export function Process() {
 }
 
 export function Experience() {
+  const { theme } = useTheme();
+  const list = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: list, offset: ["start 0.75", "end 0.55"] });
   return (
     <section className="section experience" id="experience" aria-labelledby="exp-title">
       <div className="container">
         <div className="section-head">
           <h2 id="exp-title">Experience</h2>
         </div>
+        <div ref={list} className="timeline-wrap">
+        {theme === "modern" && <motion.span className="tl-progress" style={{ scaleY: scrollYProgress }} aria-hidden="true" />}
         <ol className="timeline">
           {EXPERIENCE.map((e) => (
             <li key={e.org} className={`tl-item${e.current ? " current" : ""}`}>
@@ -73,6 +80,7 @@ export function Experience() {
             </li>
           ))}
         </ol>
+        </div>
       </div>
     </section>
   );

@@ -1,6 +1,12 @@
 import { useEffect, useState } from "react";
 import { MotionConfig } from "motion/react";
-import { ThemeProvider } from "./theme";
+import { ThemeProvider, useTheme } from "./theme";
+import { useReducedMotion } from "./hooks";
+import { BIO } from "./content";
+import { ModernHero } from "./components/modern/ModernHero";
+import { Statement } from "./components/modern/Statement";
+import { RolesGallery } from "./components/modern/RolesGallery";
+import { SmoothScroll } from "./components/modern/SmoothScroll";
 import { CursorRing, ScrollProgress, ToastProvider } from "./components/Effects";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
@@ -37,9 +43,9 @@ export default function App() {
           </div>
           <CursorRing />
           <Header onOpenPalette={() => setPaletteOpen(true)} />
+          <SmoothScroll />
           <main id="main" tabIndex={-1}>
-            <Hero />
-            <Roles />
+            <Story />
             <Work />
             <Services />
             <Process />
@@ -53,5 +59,26 @@ export default function App() {
         </ToastProvider>
       </ThemeProvider>
     </MotionConfig>
+  );
+}
+
+/** Modern gets scroll-driven scenes; the other themes (and reduced motion) keep the classic layout. */
+function Story() {
+  const { theme } = useTheme();
+  const reduce = useReducedMotion();
+  if (theme === "modern" && !reduce) {
+    return (
+      <>
+        <ModernHero />
+        <Statement text={BIO} />
+        <RolesGallery />
+      </>
+    );
+  }
+  return (
+    <>
+      <Hero />
+      <Roles />
+    </>
   );
 }

@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
-import { ROTATOR, STAGES } from "../content";
+import { BIO, ROTATOR, STAGES } from "../content";
 import { useReducedMotion } from "../hooks";
 import { useTheme } from "../theme";
 import { Magnetic } from "./Effects";
@@ -9,7 +9,7 @@ import { Icon } from "./Icons";
 const Sphere3D = lazy(() => import("./Sphere3D"));
 const GLYPHS = "abcdefghijklmnopqrstuvwxyz";
 
-function Rotator() {
+export function Rotator() {
   const reduce = useReducedMotion();
   const [text, setText] = useState(ROTATOR[0]);
   const paused = useRef(false);
@@ -58,7 +58,7 @@ function Rotator() {
   );
 }
 
-function Pipeline() {
+export function Pipeline() {
   return (
     <div className="pipeline">
       <p className="pipeline-caption" id="pipeline-caption">
@@ -108,8 +108,7 @@ export function Hero() {
             <Rotator />
           </motion.div>
           <motion.p className="hero-lede" custom={3} {...anim}>
-            Data engineer and Python / AI developer, building since 2024. By day I keep production data pipelines and ML scoring jobs running. For clients I build AI agents,
-            automations and full-stack apps, and I hand over code that is tested, documented and yours.
+            {BIO}
           </motion.p>
           <motion.div className="hero-actions" custom={4} {...anim}>
             <Magnetic className="btn btn-primary" href="#contact">
