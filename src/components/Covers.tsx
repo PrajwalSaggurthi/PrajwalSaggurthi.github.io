@@ -210,9 +210,9 @@ const TerrainCover = memo(function TerrainCover({ title, w }: { title: string; w
     const rows = grid.map((row, j) => ({ d: toD(row), o: 0.9 - (j / (NZ - 1)) * 0.75 }));
     const cols = Array.from({ length: NX }, (_, i) => toD(grid.map((row) => row[i])));
     const peaks = grid
-      .slice(1, 6)
+      .slice(0, 4)
       .flat()
-      .filter((p) => p.x > 30 && p.x < w - 30 && p.y > 60 && p.y < 150)
+      .filter((p) => p.x > 40 && p.x < w - 40 && p.y > 70 && p.y < 150)
       .sort((a, b) => b.h - a.h)
       .slice(0, 3);
     return { rows, cols, peaks };
@@ -244,9 +244,9 @@ const TerrainCover = memo(function TerrainCover({ title, w }: { title: string; w
       </g>
       {peaks.map((p, i) => (
         <g key={i} className="terrain-peak">
-          <line x1={p.x} x2={p.x} y1={p.y} y2={p.y - 22} stroke="#EAF0FF" strokeOpacity=".5" strokeDasharray="2 3" />
-          <circle cx={p.x} cy={p.y - 22} r="6" fill="#19D3C5" fillOpacity=".25" />
-          <circle cx={p.x} cy={p.y - 22} r="2.6" fill="#EAF0FF" />
+          <line x1={p.x} x2={p.x} y1={p.y} y2={p.y - 16} stroke="#EAF0FF" strokeOpacity=".5" strokeDasharray="2 3" />
+          <circle cx={p.x} cy={p.y - 16} r="6" fill="#19D3C5" fillOpacity=".25" />
+          <circle cx={p.x} cy={p.y - 16} r="2.6" fill="#EAF0FF" />
         </g>
       ))}
     </svg>

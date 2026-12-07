@@ -115,6 +115,11 @@
   --focus: #19D3C5;
 }
 
+/* Browser surfaces follow the theme */
+::selection { background: color-mix(in srgb, var(--accent) 24%, transparent); color: var(--text); }
+[data-theme="funky"] ::selection { background: #000; color: var(--bg); }
+html { scrollbar-color: color-mix(in srgb, var(--text) 30%, transparent) var(--bg); accent-color: var(--accent); caret-color: var(--accent); }
+
 /* ==========================================================================
    Base
    ========================================================================== */

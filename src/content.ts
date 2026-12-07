@@ -30,48 +30,36 @@ export const ROTATOR = [
 ];
 
 export type StageIcon = "globe" | "filter" | "db" | "model" | "code" | "screen";
-export const STAGES: { name: string; tip: string; icon: StageIcon; detail: string; proof: string }[] = [
+export const STAGES: { name: string; tip: string; icon: StageIcon }[] = [
   {
     name: "Scrape",
     tip: "BeautifulSoup, Scrapy, Selenium",
     icon: "globe",
-    detail: "Python scrapers that pull large volumes of messy, unstructured data from complex and dynamic sites.",
-    proof: "Scraping pipelines that fed AI models at Spiderweb.",
   },
   {
     name: "Clean",
     tip: "Python, pandas, data-quality checks",
     icon: "filter",
-    detail: "Validation, deduplication and quality gates, so bad rows are stopped before a dashboard shows them.",
-    proof: "Data-quality checks and automated backfills on production pipelines.",
   },
   {
     name: "Warehouse",
     tip: "Snowflake, PostgreSQL, MySQL",
     icon: "db",
-    detail: "ELT into Snowflake, PostgreSQL or MySQL, with slow queries tuned for speed and cost.",
-    proof: "Legacy ETL moved to PySpark jobs on Kubernetes.",
   },
   {
     name: "Model",
     tip: "XGBoost, LightGBM, LLMs, OpenCV",
     icon: "model",
-    detail: "Gradient-boosted models and AutoML for scoring, LLM agents and computer vision for everything else.",
-    proof: "Champion and challenger batch scoring on large production workloads.",
   },
   {
     name: "API",
     tip: "FastAPI, Flask, Node.js",
     icon: "code",
-    detail: "FastAPI and Flask services that put models and data behind clean, documented endpoints.",
-    proof: "Semantic search on Milvus, served through FastAPI.",
   },
   {
     name: "Interface",
     tip: "React, HTML, CSS",
     icon: "screen",
-    detail: "React front ends people actually use, built for the phone first and fast everywhere.",
-    proof: "Quid-Hire: an interview run by Gemini, in a React app.",
   },
 ];
 
