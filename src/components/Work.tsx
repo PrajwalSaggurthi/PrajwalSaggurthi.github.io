@@ -13,7 +13,11 @@ function Card({ p, wide }: { p: Project; wide: boolean }) {
   return (
     <article className="card" {...surface}>
       <div className="card-cover" aria-hidden="true">
-        <Cover title={p.title} index={PROJECTS.indexOf(p) + 1} theme={theme} wide={wide} />
+        {p.image ? (
+          <img className="card-photo" src={import.meta.env.BASE_URL + p.image} alt="" width={1400} height={700} loading="lazy" />
+        ) : (
+          <Cover title={p.title} index={PROJECTS.indexOf(p) + 1} theme={theme} wide={wide} />
+        )}
       </div>
       <div className="card-body">
         <h3 className="card-title">{p.title}</h3>
@@ -88,7 +92,7 @@ export function Work() {
               <motion.li
                 key={p.title}
                 layout={!reduce}
-                className={`card-cell${p.wide && filter === "all" ? " card-wide" : ""}`}
+                className={`card-cell${filter !== "all" ? "" : p.image ? " card-lead" : p.wide ? " card-wide" : ""}`}
                 initial={reduce ? false : { opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={reduce ? undefined : { opacity: 0, scale: 0.96 }}

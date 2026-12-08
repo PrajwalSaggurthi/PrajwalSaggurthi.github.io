@@ -293,6 +293,8 @@ kbd { font-family: var(--font-ui); font-size: 12px; padding: 2px 6px; border: 1p
 .card:hover, .card:focus-within { box-shadow: var(--shadow-hover); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
 .card-cover { height: 140px; color: var(--accent); background: var(--surface-2); border-bottom: 1px solid var(--border); overflow: hidden; }
 .card-cover svg { display: block; width: 100%; height: 100%; }
+.card-photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.card-cover:has(.card-photo) { height: 210px; }
 /* Covers: one drawing per theme (Covers.tsx). Hover moves the drawing, never the card. */
 [data-theme="modern"] .card-cover { background: var(--mh-ink); border-bottom-color: var(--mh-ink); }
 .contour-lines { transform-box: view-box; transform-origin: 50% 40%; transition: transform .9s cubic-bezier(.16, 1, .3, 1); }
@@ -332,6 +334,14 @@ kbd { font-family: var(--font-ui); font-size: 12px; padding: 2px 6px; border: 1p
   .card-wide .card-detail { grid-template-rows: 1fr; }
   .work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .card-wide { grid-column: span 2; }
+  /* Lead card: a real picture beside the text */
+  .card-lead { grid-column: 1 / -1; }
+  .card-lead .card { flex-direction: row; }
+  .card-lead .card-cover { flex: 0 0 62%; height: auto; min-height: 340px; border-bottom: 0; }
+  .card-lead .card-body { padding: 30px; justify-content: center; }
+  .card-lead .card-title { font-size: 28px; }
+  .card-lead .card-detail { grid-template-rows: 1fr; }
+  .card-lead .tags { margin-top: 0; }
 }
 
 /* ==========================================================================

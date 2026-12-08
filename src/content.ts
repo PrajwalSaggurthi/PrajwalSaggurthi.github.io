@@ -116,9 +116,20 @@ export type Project = {
   links?: { label: string; href: string }[];
   status?: "private" | "progress";
   wide?: boolean;
+  /** Real picture in public/. The card becomes a full-width lead card in the "All" view. */
+  image?: string;
 };
 
 export const PROJECTS: Project[] = [
+  {
+    title: "Solar home in 3D",
+    cats: ["web"],
+    summary: "Scroll through one day in a solar-powered house, from sunrise to a power cut.",
+    detail: "A concept site for a rooftop solar company. The house, the street and the equipment are drawn in code with three.js, and light, shadows and energy flow follow the time of day. Take the panel, inverter and battery apart, or work out the cost after the subsidy.",
+    tags: ["three.js", "WebGL", "JavaScript", "Vite"],
+    links: [{ label: "Open the 3D demo", href: "https://prajwalsaggurthi.github.io/solar-home-3d/" }],
+    image: "solar-home-3d.jpg",
+  },
   {
     title: "Quid-Hire",
     cats: ["ai", "web"],
@@ -226,7 +237,7 @@ export const SERVICES: { title: string; body: string; icon: ServiceIcon; large?:
   { title: "AI agents and chatbots", icon: "chat", large: true, body: "Assistants that answer from your documents with sources, or agents that take actions through your APIs. FastAPI backend and a simple chat interface." },
   { title: "Data pipelines", icon: "flow", large: true, body: "Airflow DAGs, Snowflake or PostgreSQL models, scheduled loads, backfills and alerts when something breaks." },
   { title: "Automation and scraping", icon: "loop", body: "Scripts that remove repetitive work: reports, data cleanup, API-to-API sync, and scrapers for sites that allow it." },
-  { title: "Full-stack web apps", icon: "app", body: "React front end, FastAPI backend, PostgreSQL, deployed on your cloud with a run guide." },
+  { title: "Web apps and 3D websites", icon: "app", body: "React front end, FastAPI backend and PostgreSQL, or an interactive three.js site for a product. Deployed on your cloud with a run guide." },
   { title: "API migrations", icon: "clock", body: "Moving your code off APIs that vendors are shutting down, before the date, with tests that prove nothing broke." },
   { title: "Security check for AI-built apps", icon: "shield", body: "A review of apps built with AI tools: exposed keys, open database rules, missing auth checks, with a fix list ranked by risk." },
 ];
