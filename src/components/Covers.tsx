@@ -185,78 +185,9 @@ const StickerCover = memo(function StickerCover({ title, w }: { title: string; w
   );
 });
 
-/* 3D: a wireframe terrain seen in perspective, with lit peaks. */
-const TerrainCover = memo(function TerrainCover({ title, w }: { title: string; w: number }) {
-  const id = useId().replace(/:/g, "");
-  const { rows, cols, peaks } = useMemo(() => {
-    const rnd = seeded(title);
-    const waves = Array.from({ length: 4 }, () => ({ fx: 0.6 + rnd() * 1.6, fz: 0.4 + rnd() * 1.2, ph: rnd() * 6.28, a: 0.12 + rnd() * 0.22 }));
-    const height = (x: number, z: number) => waves.reduce((s, w) => s + w.a * Math.sin(x * w.fx + w.ph) * Math.cos(z * w.fz + w.ph * 0.5), 0);
-    const NX = w > 400 ? 40 : 22;
-    const span = 4.5 * (w / 400);
-    const NZ = 12;
-    const grid: { x: number; y: number; depth: number; h: number }[][] = [];
-    for (let j = 0; j < NZ; j++) {
-      const z = 1 + j * 0.55;
-      const row = [];
-      for (let i = 0; i < NX; i++) {
-        const X = -span + (i / (NX - 1)) * span * 2;
-        const h = height(X, z);
-        row.push({ x: w / 2 + (X * 120) / z, y: 54 + ((0.75 - h) * 120) / z, depth: j / (NZ - 1), h });
-      }
-      grid.push(row);
-    }
-    const toD = (ps: { x: number; y: number }[]) => ps.map((p, i) => `${i ? "L" : "M"}${f1(p.x)},${f1(p.y)}`).join("");
-    const rows = grid.map((row, j) => ({ d: toD(row), o: 0.9 - (j / (NZ - 1)) * 0.75 }));
-    const cols = Array.from({ length: NX }, (_, i) => toD(grid.map((row) => row[i])));
-    const peaks = grid
-      .slice(0, 4)
-      .flat()
-      .filter((p) => p.x > 40 && p.x < w - 40 && p.y > 70 && p.y < 150)
-      .sort((a, b) => b.h - a.h)
-      .slice(0, 3);
-    return { rows, cols, peaks };
-  }, [title, w]);
-
-  return (
-    <svg className="cover cover-terrain" viewBox={`0 0 ${w} 160`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <radialGradient id={`h${id}`} cx=".5" cy=".28" r=".55">
-          <stop offset="0" stopColor="#7C5CFF" stopOpacity=".55" />
-          <stop offset="1" stopColor="#7C5CFF" stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id={`f${id}`} x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" stopColor="#fff" stopOpacity="0" />
-          <stop offset=".35" stopColor="#fff" stopOpacity="1" />
-        </linearGradient>
-        <mask id={`m${id}`}>
-          <rect width={w} height="160" fill={`url(#f${id})`} />
-        </mask>
-      </defs>
-      <rect width={w} height="160" fill={`url(#h${id})`} />
-      <g className="terrain-mesh" fill="none" stroke="#19D3C5" mask={`url(#m${id})`}>
-        {cols.map((d, i) => (
-          <path key={`c${i}`} d={d} strokeOpacity=".22" strokeWidth=".8" />
-        ))}
-        {rows.map((r, i) => (
-          <path key={`r${i}`} d={r.d} strokeOpacity={r.o} strokeWidth="1" />
-        ))}
-      </g>
-      {peaks.map((p, i) => (
-        <g key={i} className="terrain-peak">
-          <line x1={p.x} x2={p.x} y1={p.y} y2={p.y - 16} stroke="#EAF0FF" strokeOpacity=".5" strokeDasharray="2 3" />
-          <circle cx={p.x} cy={p.y - 16} r="6" fill="#19D3C5" fillOpacity=".25" />
-          <circle cx={p.x} cy={p.y - 16} r="2.6" fill="#EAF0FF" />
-        </g>
-      ))}
-    </svg>
-  );
-});
-
 export function Cover({ title, index, theme, wide }: { title: string; index: number; theme: ThemeId; wide: boolean }) {
   const w = wide ? 800 : 400;
   if (theme === "classic") return <FigureCover title={title} index={index} w={w} />;
   if (theme === "funky") return <StickerCover title={title} w={w} />;
-  if (theme === "3d") return <TerrainCover title={title} w={w} />;
   return <ContourCover title={title} w={w} />;
 }

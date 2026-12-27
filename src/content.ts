@@ -6,7 +6,7 @@ export const THEMES = [
   { id: "classic", label: "Classic", color: "#FBFBF8" },
   { id: "modern", label: "Modern", color: "#EEF1F5" },
   { id: "funky", label: "Funky", color: "#FFE14D" },
-  { id: "3d", label: "3D", color: "#070B1A" },
+  { id: "3d", label: "3D", color: "#17513F" },
 ] as const;
 export type ThemeId = (typeof THEMES)[number]["id"];
 
@@ -149,6 +149,14 @@ export const PROJECTS: Project[] = [
       { label: "Scanners on GitHub", href: "https://github.com/PrajwalSaggurthi?tab=repositories" },
     ],
     wide: true,
+  },
+  {
+    title: "swirl-search: Brave Search provider",
+    cats: ["oss", "web"],
+    summary: "A merged contribution to the open-source swirl-search metasearch project.",
+    detail: "I added a web SearchProvider for the Brave Search API: a JSON config with the request URL, the token header and the response mapping, switched off by default so existing installs do not change. The maintainers reviewed it, approved it and merged it into develop.",
+    tags: ["Python", "Open source", "Search API"],
+    links: [{ label: "Merged pull request", href: "https://github.com/swirlai/swirl-search/pull/2080" }],
   },
   {
     title: "Agentic AI platform migration",

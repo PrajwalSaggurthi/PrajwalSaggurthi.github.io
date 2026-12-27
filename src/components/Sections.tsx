@@ -5,8 +5,12 @@ import { EMAIL, EXPERIENCE, FAQ, GITHUB, LINKEDIN, MARQUEE, SERVICES, STACK, STE
 import { useSeenOnce } from "../hooks";
 import { Magnetic, useSurfacePointer, useToast } from "./Effects";
 import { Icon } from "./Icons";
+import { Model } from "./studio/Model";
+import { Stack3D } from "./studio/Stack3D";
+import { Mailbox3D } from "./studio/Mailbox3D";
 
 export function Services() {
+  const { theme } = useTheme();
   const surface = useSurfacePointer();
   return (
     <section className="section services" id="services" aria-labelledby="services-title">
@@ -18,9 +22,13 @@ export function Services() {
         <ul className="bento">
           {SERVICES.map((s) => (
             <li key={s.title} className={`tile${s.large ? " tile-lg" : ""}`} {...surface}>
-              <span className="tile-icon">
-                <Icon name={s.icon} size={22} />
-              </span>
+              {theme === "3d" ? (
+                <Model name={s.icon} host=".tile" />
+              ) : (
+                <span className="tile-icon">
+                  <Icon name={s.icon} size={22} />
+                </span>
+              )}
               <h3>{s.title}</h3>
               <p>{s.body}</p>
             </li>
@@ -32,6 +40,7 @@ export function Services() {
 }
 
 export function Process() {
+  const { theme } = useTheme();
   const ref = useRef<HTMLOListElement>(null);
   const seen = useSeenOnce(ref, 0.5);
   return (
@@ -46,6 +55,7 @@ export function Process() {
               <span className="step-num" aria-hidden="true">
                 {i + 1}
               </span>
+              {theme === "3d" && <Model name={s.title} host=".step" />}
               <h3>{s.title}</h3>
               <p>{s.body}</p>
             </li>
@@ -87,6 +97,8 @@ export function Experience() {
 }
 
 export function Stack() {
+  const { theme } = useTheme();
+  if (theme === "3d") return <Stack3D />;
   return (
     <section className="section stack" aria-labelledby="stack-title">
       <div className="marquee" aria-hidden="true">
@@ -154,6 +166,7 @@ export async function copyEmail(toast: (m: string) => void) {
 
 export function Contact() {
   const toast = useToast();
+  const { theme } = useTheme();
   return (
     <section className="section contact" id="contact" aria-labelledby="contact-title">
       <div className="container">
@@ -181,6 +194,7 @@ export function Contact() {
             </a>
           </li>
         </ul>
+        {theme === "3d" && <Mailbox3D />}
       </div>
     </section>
   );

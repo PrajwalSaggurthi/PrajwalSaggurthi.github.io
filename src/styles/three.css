@@ -1,0 +1,124 @@
+/* ==========================================================================
+   THEME: 3d (enamel, brass and walnut objects you can operate)
+   ========================================================================== */
+[data-theme="3d"] { color-scheme: dark; }
+[data-theme="3d"] .btn-primary { background: #CA321F; color: #FFF8EA; border-color: transparent; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 5px 0 #8F2114, 0 14px 18px -8px rgba(4, 26, 18, .7); transition: translate .12s, box-shadow .12s, background .15s; }
+[data-theme="3d"] .btn-primary:hover { background: #BC2D1B; }
+[data-theme="3d"] .btn-primary:active { translate: 0 4px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 1px 0 #8F2114, 0 4px 8px -4px rgba(4, 26, 18, .7); }
+[data-theme="3d"] .btn-primary:disabled { opacity: .6; cursor: default; }
+[data-theme="3d"] .nav-list { background: transparent; }
+@media (max-width: 900px) { [data-theme="3d"] .nav-list { background: var(--bg); } }
+
+.st-canvas { display: block; width: 100%; touch-action: pan-y; cursor: grab; opacity: 0; transition: opacity .5s; user-select: none; -webkit-user-select: none; }
+.st-canvas.is-ready { opacity: 1; }
+.st-canvas:active, .st-canvas.is-held { cursor: grabbing; }
+
+/* Hero: the marble machine */
+.st-hero { padding-block: clamp(20px, 3vw, 40px) clamp(40px, 6vw, 80px); overflow: clip; }
+.st-hero-grid { display: grid; gap: 24px; align-items: center; }
+[data-theme="3d"] .hero-title { font-size: clamp(38px, 5vw, 68px); line-height: 1.04; max-width: 15ch; }
+.st-machine { min-width: 0; }
+.st-machine .st-canvas { height: min(118vw, 560px); }
+.st-panel { display: grid; gap: 14px; justify-items: center; text-align: center; }
+.st-caption { min-height: 1.6em; font-size: 17px; color: var(--muted); }
+.st-caption strong { color: var(--accent); font-weight: 600; margin-right: .3em; }
+.st-stages { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.st-stages button, .st-tabs button { border: 0; background: transparent; color: var(--muted); font-family: var(--font-ui); font-size: 15px; font-weight: 600; padding: 9px 13px; min-height: 40px; border-radius: 999px; cursor: pointer; transition: background .15s, color .15s; }
+.st-stages button:hover, .st-tabs button:hover { color: var(--text); background: var(--surface); }
+.st-stages button[aria-pressed="true"], .st-tabs button[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); }
+@media (min-width: 960px) {
+  .st-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+  .st-machine .st-canvas { height: clamp(480px, calc(100svh - 262px), 780px); }
+}
+
+/* Roles: the turntable */
+.st-roles-copy { min-width: 0; }
+.st-roles-copy h2 { font-size: clamp(32px, 3.6vw, 46px); line-height: 1.08; }
+.st-hint { color: var(--muted); margin-top: 12px; }
+.st-tabs { display: flex; flex-wrap: wrap; gap: 2px; margin: 20px 0 24px -13px; }
+.st-tabs button { min-height: 44px; }
+.st-roles-grid { display: grid; gap: 20px; align-items: center; }
+.st-roles-grid .st-canvas { height: min(88vw, 460px); }
+.st-role-in { display: grid; gap: 18px; animation: st-in .4s cubic-bezier(.16, 1, .3, 1); }
+@keyframes st-in { from { opacity: 0; transform: translateY(12px); } }
+/* Stacked: the heading and tabs come first, then the turntable, then the role it shows */
+@media (max-width: 959px) {
+  .st-roles-grid { gap: 0; }
+  .st-roles-copy { display: contents; }
+  .st-roles-grid .st-canvas { order: 1; }
+  .st-role { order: 2; margin-top: 20px; }
+  .st-tabs { margin-bottom: 0; }
+}
+@media (min-width: 960px) {
+  .st-roles-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px; }
+  .st-roles-grid.no-scene { grid-template-columns: minmax(0, 1fr); }
+  .st-roles-grid .st-canvas { height: 620px; }
+  .st-roles-grid { align-items: start; }
+  [data-theme="3d"] .st-roles .role-lead { font-size: 26px; }
+  [data-theme="3d"] .st-roles .role-body { font-size: 17px; }
+  .st-role { min-height: 440px; }
+}
+
+/* Cards: cream stock, each with its own model on a painted ground */
+.model { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.model:active { cursor: grabbing; }
+[data-theme="3d"] .card, [data-theme="3d"] .tile { --text: #20302B; --muted: #4C5B53; --surface: #F8F0DD; --surface-2: #EDE2C8; --border: #DCCFB0; --accent: #B32B1A; color: var(--text); border: 0; }
+[data-theme="3d"] .tile::before { display: none; }
+[data-theme="3d"] .card-cover { height: 230px; border-bottom: 0; background: var(--paint, #6DB7D6); }
+[data-theme="3d"] .card-cell:nth-child(5n + 1) { --paint: #F2B8A8; }
+[data-theme="3d"] .card-cell:nth-child(5n + 2) { --paint: #F0C964; }
+[data-theme="3d"] .card-cell:nth-child(5n + 3) { --paint: #9CCFE0; }
+[data-theme="3d"] .card-cell:nth-child(5n + 4) { --paint: #A9CDB2; }
+[data-theme="3d"] .card-cell:nth-child(5n) { --paint: #E9D9B4; }
+[data-theme="3d"] .tile .model { height: 190px; margin-bottom: 4px; }
+@media (min-width: 1000px) {
+  [data-theme="3d"] .card-lead .card-cover { height: auto; min-height: 440px; }
+  [data-theme="3d"] .card-wide ~ .card-cell:last-child { grid-column: span 2; }
+  [data-theme="3d"] .bento { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  [data-theme="3d"] .tile-lg { grid-column: auto; min-height: 0; }
+  [data-theme="3d"] .tile-lg h3 { font-size: 21px; }
+  [data-theme="3d"] .tile-lg p { font-size: 16px; }
+}
+
+/* Without WebGL: a flat still life in the same colours, so a card never looks empty */
+.model-flat { display: flex; align-items: flex-end; justify-content: center; gap: 10px; padding-bottom: 22%; cursor: default; position: relative; }
+.model-flat::after { content: ""; position: absolute; bottom: calc(50% - 62px); width: 190px; height: 16px; border-radius: 8px; background: #7A4A2B; box-shadow: inset 0 3px 0 #D9A441; }
+.model-flat i { display: block; position: absolute; bottom: calc(50% - 46px); box-shadow: inset 0 5px 0 rgba(255, 255, 255, .28), inset 0 -8px 0 rgba(0, 0, 0, .14); }
+.model-flat i:nth-child(1) { left: calc(50% - 78px); width: 54px; height: 54px; border-radius: 12px; background: #D93A26; }
+.model-flat i:nth-child(2) { left: calc(50% - 18px); width: 40px; height: 92px; border-radius: 10px; background: #1F7A6B; }
+.model-flat i:nth-child(3) { left: calc(50% + 30px); width: 48px; height: 48px; border-radius: 50%; background: #FFC23D; border: 3px solid #D9A441; }
+.model-flat[data-v="1"] i:nth-child(1) { left: calc(50% + 24px); }
+.model-flat[data-v="1"] i:nth-child(2) { left: calc(50% - 76px); height: 70px; }
+.model-flat[data-v="1"] i:nth-child(3) { left: calc(50% - 26px); }
+.model-flat[data-v="2"] i:nth-child(1) { left: calc(50% - 30px); height: 72px; width: 60px; }
+.model-flat[data-v="2"] i:nth-child(2) { left: calc(50% + 40px); height: 46px; }
+.model-flat[data-v="2"] i:nth-child(3) { left: calc(50% - 82px); }
+.model-flat i { transition: translate .25s; }
+.card:hover .model-flat i:nth-child(3), .tile:hover .model-flat i:nth-child(3) { translate: 0 -8px; }
+@media (prefers-reduced-motion: reduce) { .model-flat i { transition: none; translate: none !important; } }
+
+/* Process: four desk objects instead of a numbered line */
+[data-theme="3d"] .step-num, [data-theme="3d"] .steps::before, [data-theme="3d"] .steps::after { display: none; }
+[data-theme="3d"] .step { padding: 0; }
+[data-theme="3d"] .step .model { height: 200px; max-width: 300px; }
+
+/* Tools: blocks */
+.st-stack { padding-bottom: 0; }
+.st-stack-head { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: end; max-width: none; margin-bottom: 0; }
+.st-stack-head p { margin-top: 12px; color: var(--muted); }
+.st-blocks { height: min(130vw, 560px); cursor: default; }
+.st-list { display: grid; gap: 14px 40px; margin: 8px 0 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.st-list dt { font-weight: 600; }
+.st-list dd { margin: 0; color: var(--muted); font-size: 16px; }
+
+/* Contact: the mailbox */
+[data-theme="3d"] .contact { overflow: clip; }
+[data-theme="3d"] .contact .container { position: relative; }
+.st-mailbox { height: 420px; }
+@media (min-width: 960px) {
+  [data-theme="3d"] .contact .container:has(.st-mailbox) { min-height: 560px; }
+  .st-mailbox { position: absolute; right: var(--gutter); top: 50%; width: 46%; height: 640px; translate: 0 -50%; }
+  [data-theme="3d"] .contact-title { font-size: clamp(56px, 6.6vw, 92px); max-width: 9ch; }
+  [data-theme="3d"] .contact-body { max-width: 42ch; }
+}
+

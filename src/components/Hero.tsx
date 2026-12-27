@@ -1,12 +1,10 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { BIO, ROTATOR, STAGES } from "../content";
 import { useReducedMotion } from "../hooks";
-import { useTheme } from "../theme";
 import { Magnetic } from "./Effects";
 import { Icon } from "./Icons";
 
-const Sphere3D = lazy(() => import("./Sphere3D"));
 const GLYPHS = "abcdefghijklmnopqrstuvwxyz";
 
 export function Rotator() {
@@ -90,7 +88,6 @@ const rise = {
 };
 
 export function Hero() {
-  const { theme } = useTheme();
   const reduce = useReducedMotion();
   const anim = reduce ? {} : { initial: "hidden", animate: "show", variants: rise };
 
@@ -121,13 +118,7 @@ export function Hero() {
         </div>
 
         <motion.div className="hero-visual" custom={3} {...anim}>
-          {theme === "3d" ? (
-            <Suspense fallback={<div className="sphere-fallback" aria-hidden="true" />}>
-              <Sphere3D />
-            </Suspense>
-          ) : (
-            <Pipeline />
-          )}
+          <Pipeline />
         </motion.div>
       </div>
     </section>

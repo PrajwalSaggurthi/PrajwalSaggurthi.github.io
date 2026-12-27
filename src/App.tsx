@@ -1,11 +1,8 @@
 import { useEffect, useState } from "react";
 import { MotionConfig } from "motion/react";
 import { ThemeProvider, useTheme } from "./theme";
-import { useReducedMotion } from "./hooks";
-import { BIO } from "./content";
-import { ModernHero } from "./components/modern/ModernHero";
-import { Statement } from "./components/modern/Statement";
-import { RolesGallery } from "./components/modern/RolesGallery";
+import { ModernPage } from "./components/modern/ModernPage";
+import { FunkyPage } from "./components/funky/FunkyPage";
 import { SmoothScroll } from "./components/modern/SmoothScroll";
 import { CursorRing, ScrollProgress, ToastProvider } from "./components/Effects";
 import { Header } from "./components/Header";
@@ -13,6 +10,8 @@ import { Hero } from "./components/Hero";
 import { Roles } from "./components/Roles";
 import { Work } from "./components/Work";
 import { Contact, Experience, Faq, Footer, Process, Services, Stack } from "./components/Sections";
+import { Hero3D } from "./components/studio/Hero3D";
+import { Roles3D } from "./components/studio/Roles3D";
 import { Palette } from "./components/Palette";
 
 export default function App() {
@@ -45,14 +44,7 @@ export default function App() {
           <Header onOpenPalette={() => setPaletteOpen(true)} />
           <SmoothScroll />
           <main id="main" tabIndex={-1}>
-            <Story />
-            <Work />
-            <Services />
-            <Process />
-            <Experience />
-            <Stack />
-            <Faq />
-            <Contact />
+            <Page />
           </main>
           <Footer />
           <Palette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
@@ -62,23 +54,31 @@ export default function App() {
   );
 }
 
-/** Modern gets scroll-driven scenes; the other themes (and reduced motion) keep the classic layout. */
-function Story() {
+/** Each theme composes its own page. Classic uses the shared sections as they are. */
+function Page() {
   const { theme } = useTheme();
-  const reduce = useReducedMotion();
-  if (theme === "modern" && !reduce) {
-    return (
-      <>
-        <ModernHero />
-        <Statement text={BIO} />
-        <RolesGallery />
-      </>
-    );
-  }
+  if (theme === "modern") return <ModernPage />;
+  if (theme === "funky") return <FunkyPage />;
   return (
     <>
-      <Hero />
-      <Roles />
+      {theme === "3d" ? (
+        <>
+          <Hero3D />
+          <Roles3D />
+        </>
+      ) : (
+        <>
+          <Hero />
+          <Roles />
+        </>
+      )}
+      <Work />
+      <Services />
+      <Process />
+      <Experience />
+      <Stack />
+      <Faq />
+      <Contact />
     </>
   );
 }

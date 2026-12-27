@@ -4,3 +4,4 @@ _old
 _brief
 .ui-check
 *.tsbuildinfo
+.DS_Store

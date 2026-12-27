@@ -6,6 +6,7 @@ import { useSurfacePointer } from "./Effects";
 import { Icon } from "./Icons";
 import { Cover } from "./Covers";
 import { useTheme } from "../theme";
+import { Model } from "./studio/Model";
 
 function Card({ p, wide }: { p: Project; wide: boolean }) {
   const surface = useSurfacePointer();
@@ -13,7 +14,9 @@ function Card({ p, wide }: { p: Project; wide: boolean }) {
   return (
     <article className="card" {...surface}>
       <div className="card-cover" aria-hidden="true">
-        {p.image ? (
+        {theme === "3d" ? (
+          <Model name={p.title} host=".card" />
+        ) : p.image ? (
           <img className="card-photo" src={import.meta.env.BASE_URL + p.image} alt="" width={1400} height={700} loading="lazy" />
         ) : (
           <Cover title={p.title} index={PROJECTS.indexOf(p) + 1} theme={theme} wide={wide} />

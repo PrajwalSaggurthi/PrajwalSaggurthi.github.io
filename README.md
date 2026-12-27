@@ -1,7 +1,8 @@
 # prajwalsaggurthi.github.io
 
-Personal site: React 19, TypeScript, Vite, Tailwind CSS v4, Motion, React Three Fiber.
+Personal site: React 19, TypeScript, Vite, Tailwind CSS v4, Motion, three.js, cannon-es.
 Four themes (Classic, Modern, Funky, 3D) switchable live; three.js loads only for the 3D theme.
+The 3D theme is a set of objects you operate; every model is built in code in `src/three/`.
 
 ```bash
 npm install

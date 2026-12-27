@@ -67,12 +67,12 @@ export function Magnetic({ className, children, ...rest }: ComponentProps<"a">) 
   );
 }
 
-/* ---------- Cursor ring (modern + 3d, fine pointers only) ---------- */
+/* ---------- Cursor ring (modern, fine pointers only) ---------- */
 export function CursorRing() {
   const { theme } = useTheme();
   const fine = usePointerFine();
   const reduce = useReducedMotion();
-  const enabled = fine && !reduce && (theme === "modern" || theme === "3d");
+  const enabled = fine && !reduce && theme === "modern";
   const x = useMotionValue(-100);
   const y = useMotionValue(-100);
   const sx = useSpring(x, { stiffness: 500, damping: 40 });
@@ -101,13 +101,8 @@ export function CursorRing() {
   return <motion.div className={`cursor-ring${on ? " is-on" : ""}${hover ? " is-hover" : ""}`} style={{ x: sx, y: sy }} aria-hidden="true" />;
 }
 
-/* ---------- Pointer-driven surfaces: spotlight + 3d tilt ---------- */
+/* ---------- Pointer-driven surfaces: spotlight ---------- */
 export function useSurfacePointer() {
-  const { theme } = useTheme();
-  const fine = usePointerFine();
-  const reduce = useReducedMotion();
-  const tilt = theme === "3d" && fine && !reduce;
-
   const onPointerMove = (e: RPointerEvent<HTMLElement>) => {
     const el = e.currentTarget;
     const r = el.getBoundingClientRect();
@@ -115,17 +110,6 @@ export function useSurfacePointer() {
     const py = (e.clientY - r.top) / r.height;
     el.style.setProperty("--mx", `${px * 100}%`);
     el.style.setProperty("--my", `${py * 100}%`);
-    if (tilt) {
-      el.style.setProperty("--rx", `${(0.5 - py) * 10}deg`);
-      el.style.setProperty("--ry", `${(px - 0.5) * 10}deg`);
-      el.style.setProperty("--gx", `${px * 100}%`);
-      el.style.setProperty("--gy", `${py * 100}%`);
-    }
   };
-  const onPointerLeave = (e: RPointerEvent<HTMLElement>) => {
-    const s = e.currentTarget.style;
-    s.setProperty("--rx", "0deg");
-    s.setProperty("--ry", "0deg");
-  };
-  return { onPointerMove, onPointerLeave };
+  return { onPointerMove };
 }
